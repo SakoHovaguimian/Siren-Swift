@@ -1,0 +1,758 @@
+[
+  {
+    "rule": 1,
+    "title": "Body edges",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "In a nonempty executable body spanning several lines, use no interior blank lines for one single-line statement. For two or more statements, or one wrapped statement, leave exactly one blank line at each end. Evaluate nested bodies independently. A long signature alone adds no gap. See 08, 64, 67, 86 and 105."
+  },
+  {
+    "rule": 2,
+    "title": "Before return",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "A lone `return` adds no gap. In an immediate body of exactly two single-line statements, put the final `return` directly below the first statement. This includes logging inside a guard. With preceding work, leave one blank line before `return` when either statement wraps or more than one statement precedes it. Account for mandatory expansion, including Rule 07, and inline guard exits first."
+  },
+  {
+    "rule": 3,
+    "title": "Multiline statements",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Separate adjacent statements by one blank line if either wraps. Count a complete chain, closure-bearing call or conditional as one statement, including in SwiftUI. Resolve required expansion and agent-selected wrapping first. Guard, return and switch boundaries use their specific rules."
+  },
+  {
+    "rule": 4,
+    "title": "After guards",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Keep consecutive single-line guards together. Leave one blank line before the following work. In a method, closure or catch containing only an inline guard and one single-line action, keep the two statements adjacent. If either wraps or the body has more work, use normal spacing. Rule 02 governs a following return. See 11 for catch blocks."
+  },
+  {
+    "rule": 5,
+    "title": "Before guards",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Leave one blank line between prior work and a guard or guard group, including after an awaited fetch. A single-line Boolean declaration may stay directly above a single-line guard checking that exact name. Keep consecutive single-line guards together. Separate a multiline guard. Determine the exit layout under 06 first."
+  },
+  {
+    "rule": 6,
+    "title": "Simple guard exits",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep a simple exit on the `else` line even if the condition wraps. Connect the closing parenthesis of a wrapped call as `) else {`. Simple exits include bare return, break, continue and returning or throwing a plain value or zero-argument call. Expand exits with argument-taking calls, `try`, `await` or multiple statements. Agents may extract complex conditions when safe. See 105 for direct getter guards. Nested switch cases follow 06."
+  },
+  {
+    "rule": 7,
+    "title": "Conditional bodies",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Place the body of each nonempty `if`, `else if` and `else` below its opening brace. Put the closing brace below the body, even for a single return, assignment or view. Preserve the conditional form."
+  },
+  {
+    "rule": 8,
+    "title": "Branch joins",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Join branches with `} else if … {` or `} else {`. Align wrapped conditions under the first condition in the joined header. A wrapped condition requires one blank line inside both braces of that branch, even with a single-line body. Evaluate branches independently. Preserve intervening comments for judgment."
+  },
+  {
+    "rule": 9,
+    "title": "Catch joins",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Join each `catch` to its preceding brace with one space, including typed and consecutive catches. Apply body spacing independently. Leave intervening comments to judgment."
+  },
+  {
+    "rule": 10,
+    "title": "Catch bindings",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Allow `catch` and `catch let error`. For `catch(let error)`, remove only the redundant outer parentheses. Preserve names, type filters and enum payloads. Leave ambiguous patterns unchanged."
+  },
+  {
+    "rule": 11,
+    "title": "Catch exception",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "When a `catch` contains only an inline guard and one single-line action, put them on consecutive lines. Leave one blank line at both body edges. A wrapped guard, wrapped action or additional statement restores the ordinary rules."
+  },
+  {
+    "rule": 12,
+    "title": "Default argument layout",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "For two or more parenthesized arguments, break after `(`, indent one level, put each argument on a separate line and align `)` with the call. Apply at any length unless an approved exception applies. Count closures inside parentheses and exclude trailing closures. Apply nested layouts independently, preserving connected delimiters. Coordinate expanding calls with ternary indentation and closure spacing. See 57 for a single argument."
+  },
+  {
+    "rule": 13,
+    "title": ".frame",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the entire modifier on one line, including alignment, min/max dimensions and three or more arguments. Put successive modifiers on separate lines."
+  },
+  {
+    "rule": 14,
+    "title": ".padding",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep all arguments inline, including edge sets, arithmetic and simple ternaries."
+  },
+  {
+    "rule": 15,
+    "title": ".runePadding",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep each call inline, including edge sets, spacing tokens and `.custom` values."
+  },
+  {
+    "rule": 16,
+    "title": ".animation",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the configuration and `value:` together, including nested animation constructors, delays and chained settings. Put each successive view modifier on its own line."
+  },
+  {
+    "rule": 17,
+    "title": "withAnimation",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the entire `withAnimation` configuration on one line through the opening brace, including nested constructors, springs and delays. Apply 01 independently to the closure. Leave extraction of a complex configuration to the agent."
+  },
+  {
+    "rule": 18,
+    "title": ".transition",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Apply 12 to each call, including calls inside a `transition:` argument. A one-argument chain can stay inline. Expand `.asymmetric` for insertion and removal, keep `))` connected and honor nested exceptions."
+  },
+  {
+    "rule": 19,
+    "title": ".fixedSize",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the empty form and the `horizontal:vertical:` pair inline. Named values and expressions follow the same layout."
+  },
+  {
+    "rule": 20,
+    "title": ".focused",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the binding and optional `equals:` on one line."
+  },
+  {
+    "rule": 21,
+    "title": ".scrollPosition",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the binding and optional `anchor:` together, including the `id:` variant."
+  },
+  {
+    "rule": 22,
+    "title": ".matchedGeometryEffect",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Keep `id:in:` together. With three or more arguments, including `properties:`, `anchor:` or `isSource:`, expand the outer call under 12."
+  },
+  {
+    "rule": 23,
+    "title": ".glassEffect",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the style and `in:` shape together. Allow a multi-argument shape constructor to expand in place."
+  },
+  {
+    "rule": 24,
+    "title": ".glassEffectID",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the ID and namespace together. If a nested ID expands, keep `in:` on the line where it closes."
+  },
+  {
+    "rule": 25,
+    "title": ".glassEffectUnion",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `id:` and `namespace:` together. If the ID expands, keep `namespace:` on the line that closes the nested call."
+  },
+  {
+    "rule": 26,
+    "title": ".stroke",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep up to two shape modifier arguments together. Allow nested expansion. Expand three or more arguments under 12."
+  },
+  {
+    "rule": 27,
+    "title": ".strokeBorder",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Apply 26 to the border variant. Count only explicit arguments, including `antialiased:` when present."
+  },
+  {
+    "rule": 28,
+    "title": ".safeAreaInset",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `edge:`, optional `alignment:` and `spacing:` together, including the three-argument form. Put `{` after `)`. Allow nested expansion and apply 01 to the content."
+  },
+  {
+    "rule": 29,
+    "title": "ForEach",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the collection, optional `id:`, opening brace and closure parameters through `in` together. Allow a nested collection call to expand in place. Apply 01 to the content."
+  },
+  {
+    "rule": 30,
+    "title": "min",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the two outer arguments of `min` or `Swift.min` together. Expand three or more under 12. Allow independent nested expansion. Exclude collection methods."
+  },
+  {
+    "rule": 31,
+    "title": "max",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Apply 30 to `max` and `Swift.max`. Agents may name intermediate values to clarify complex calculations or nested clamps."
+  },
+  {
+    "rule": 32,
+    "title": "encode",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `encode(value)` and `encode(value, forKey: key)` on one line."
+  },
+  {
+    "rule": 33,
+    "title": "decode",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the single-value, `forKey:` and `from:` forms inline, including inside an expanded initializer or enum case."
+  },
+  {
+    "rule": 34,
+    "title": "encodeIfPresent",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the optional value and key together on one line."
+  },
+  {
+    "rule": 35,
+    "title": "decodeIfPresent",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the decoding call inline. A surrounding fallback or initializer may expand independently."
+  },
+  {
+    "rule": 36,
+    "title": "encodeNil",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep both the empty and keyed forms inline."
+  },
+  {
+    "rule": 37,
+    "title": "decodeNil",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep both forms inline, including inside a wrapped condition."
+  },
+  {
+    "rule": 38,
+    "title": "encodeConditional",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep both keyed and unkeyed forms inline."
+  },
+  {
+    "rule": 39,
+    "title": ".systemFont",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `ofSize:weight:` together with or without the explicit `UIFont` receiver. Apply in theme tables and standalone expressions."
+  },
+  {
+    "rule": 40,
+    "title": ".sfDisplay",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `size:weight:` together. The plain `.sfDisplay` theme property is outside this rule."
+  },
+  {
+    "rule": 41,
+    "title": ".grimoireSerif",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `size:weight:` together wherever the factory is called."
+  },
+  {
+    "rule": 42,
+    "title": ".rounded fonts",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `.rounded(size:weight:)` inline inside `.runeFont(with: .custom(…))`. Preserve connected closing parentheses. Exclude unrelated uses of `.rounded`."
+  },
+  {
+    "rule": 43,
+    "title": "UIFont(name:size:)",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep both arguments inline. The surrounding fallback expression wraps independently."
+  },
+  {
+    "rule": 44,
+    "title": "UIFont(descriptor:size:)",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep both arguments inline. Apply 02 independently to a preceding statement and return."
+  },
+  {
+    "rule": 45,
+    "title": "Font.system",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep all SwiftUI font variants inline, including three arguments and shorthand inside `.font`. Exclude unrelated `.system` calls."
+  },
+  {
+    "rule": 46,
+    "title": "Font.custom",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the `size:`, `fixedSize:` and `size:relativeTo:` variants inline. Include identifiable SwiftUI shorthand. Exclude unrelated `.custom` values."
+  },
+  {
+    "rule": 47,
+    "title": "CGSize",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `width:` and `height:` together, including in an expanded parent."
+  },
+  {
+    "rule": 48,
+    "title": "CGPoint",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `x` and `y` inline for points. A pair of coordinate labels alone does not identify a point."
+  },
+  {
+    "rule": 49,
+    "title": "CGRect",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `x:y:width:height:` and `origin:size:` inline. Compact nested `CGPoint` and `CGSize` values may remain in place."
+  },
+  {
+    "rule": 50,
+    "title": "CGVector",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `dx:` and `dy:` together, including in an inferred vector."
+  },
+  {
+    "rule": 51,
+    "title": "EdgeInsets",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep SwiftUI `top:leading:bottom:trailing:` together."
+  },
+  {
+    "rule": 52,
+    "title": "UIEdgeInsets",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep UIKit `top:left:bottom:right:` together. The Rune alert type uses 104."
+  },
+  {
+    "rule": 53,
+    "title": "NSRange",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep location and length together, including inferred ranges."
+  },
+  {
+    "rule": 54,
+    "title": "Date labels",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep a simple date-display `Text` expression on one line through its closing parenthesis, including date and relative-time formatting chains. Leave complex conditional text to the agent."
+  },
+  {
+    "rule": 55,
+    "title": ".dateByAdding",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Keep simple date additions inside a date label inline, even when repeated. This exception is local to the label. Use 12 for unrelated calls."
+  },
+  {
+    "rule": 56,
+    "title": "Numeric labels",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep simple formatted numeric labels such as `Text(number, format: .number.precision(.integerLength(2)))` inline. Complex text and multiline literals retain their own layout."
+  },
+  {
+    "rule": 57,
+    "title": "One argument",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep a short single argument inline. When a nested initializer expands, connect the enclosing parentheses on both ends. Independently wrapped modifier chains and multiline expressions may have their own indentation level. Keep wrapped chains free of extra blank lines just inside the parentheses. Preserve comments and multiline literals. Report nested wrapper corrections together."
+  },
+  {
+    "rule": 58,
+    "title": "Enum patterns",
+    "mode": "protection",
+    "strength": "🟢",
+    "decision": "Exclude destructuring such as `case .value(let a, let b)` from argument expansion. Use 12 for constructing a value and 78 for declaring the case."
+  },
+  {
+    "rule": 59,
+    "title": "Interpolation",
+    "mode": "protection",
+    "strength": "🟢",
+    "decision": "Keep calls in single-line string interpolation inline. Preserve literal content."
+  },
+  {
+    "rule": 60,
+    "title": "Closure arguments",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "A closure inside parentheses counts as one argument. Keep a trailing closure connected to its call. Preserve labels and callback binding. Leave the choice of a different closure form to the agent."
+  },
+  {
+    "rule": 61,
+    "title": "Multiline literals in calls",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "A multiline literal counts as one argument. Indent the call normally, preserving content and significant indentation. See 99."
+  },
+  {
+    "rule": 62,
+    "title": "Tasks, actors and defer",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Apply 01 to tasks, actor closures and `defer`. Measure the body after the opening brace or the signature’s `in`. A wrapped signature adds no blank lines by itself."
+  },
+  {
+    "rule": 63,
+    "title": "Loops",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Use the ordinary body rules for `for`, `while` and `repeat`. Place a nonempty loop body below its header. Keep the final `while` attached to a repeat block."
+  },
+  {
+    "rule": 64,
+    "title": "Empty bodies",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Use `{}` for genuinely empty implementations and closures. Preserve bodies containing comments or directives under 65 and 98."
+  },
+  {
+    "rule": 65,
+    "title": "Attached comments",
+    "mode": "review",
+    "strength": "🟡 🔵",
+    "decision": "Keep comments with the code they describe, including around guards and returns. Place a needed gap outside the group. Leave uncertain attachments and comment-only blocks to judgment. For section headings inside a modifier chain, see 106."
+  },
+  {
+    "rule": 66,
+    "title": "Initializer assignments",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Use 01 even when the body only assigns dependencies. Group related assignments, with one blank line at both ends for multiple assignments. Agents identify separate steps such as logging."
+  },
+  {
+    "rule": 67,
+    "title": "Type bodies",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Leave one blank line inside each brace of a nonempty type, protocol or extension, including those with only one member. Use 64 for an empty declaration."
+  },
+  {
+    "rule": 68,
+    "title": "Members and extensions",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Separate methods, computed properties, distinct member blocks and extensions with one blank line. Consecutive single-line methods with empty bodies may stay together. A method with an implementation or a wrapped signature needs separation. Allow related stored properties and simple protocol requirements to stay together. See 74 for publisher pairs."
+  },
+  {
+    "rule": 69,
+    "title": "Statement groups",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Use a single blank line at a group boundary. Do not stack blank lines outside protected content. The agent decides which short statements belong together after applying 01–11."
+  },
+  {
+    "rule": 70,
+    "title": "Declaration parameters",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "For three or more parameters, put the first on the declaration line and align each later parameter under the first. One or two can stay inline. Align them the same way if wrapped. Include initializers, subscripts and protocol requirements."
+  },
+  {
+    "rule": 71,
+    "title": "Declaration endings",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Keep `)`, effects such as `async` and `throws`, any result type and the opening brace on the final parameter line in ordinary declarations. Count a closure type as part of its parameter. See 72 for multiline constraints."
+  },
+  {
+    "rule": 72,
+    "title": "Generics and constraints",
+    "mode": "review",
+    "strength": "🟡 🔵",
+    "decision": "Keep short constraints together. When wrapping a `where` clause, align related constraints consistently. Leave the wrap point and complex signatures to agent judgment."
+  },
+  {
+    "rule": 73,
+    "title": "Closure types",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Use `() -> Void` for a no-argument closure returning nothing. Preserve parameter labels, attributes, effects and actual tuple values."
+  },
+  {
+    "rule": 74,
+    "title": "Property wrappers",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Group consecutive single-line declarations with the same wrapper. Keep `@Published var name` adjacent to its corresponding `namePublisher` variable regardless of implementation. Separate multiline wrapped declarations and unrelated groups by one blank line. Related `@State` and `@StateObject` values may share a group. Preserve order. Leave uncertain relationships to judgment."
+  },
+  {
+    "rule": 75,
+    "title": "Builder spelling",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Use `@ContentBuilder` for the project’s builder convention. Flag `@ViewBuilder`. Place a helper’s builder attribute above its declaration and a parameter’s attribute with that parameter. The rule does not require adding a builder."
+  },
+  {
+    "rule": 76,
+    "title": "Closure signatures",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep short capture lists and parameters together through `in`. Indent the body from the enclosing call. Count only body statements for interior blank lines. Agents handle unusually long signatures."
+  },
+  {
+    "rule": 77,
+    "title": "Trailing closure labels",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Connect subsequent labeled closures as `} label: {`. Apply body spacing independently to each closure."
+  },
+  {
+    "rule": 78,
+    "title": "Enum payload definitions",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Use declaration alignment for associated values, including wrapped two-value definitions. Grouped switch patterns and enum construction follow separate rules."
+  },
+  {
+    "rule": 79,
+    "title": "Aliases and conformances",
+    "mode": "review",
+    "strength": "🟡 🔵",
+    "decision": "Keep simple aliases and conformance lists together. Align continuations of longer lists consistently. Preserve conformance order and the original type spelling."
+  },
+  {
+    "rule": 80,
+    "title": "Chains",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Put successive SwiftUI modifiers on separate, aligned lines. Indent them four spaces after a single-line base view. After a multiline initializer or trailing closure, align them with the closing `)` or `}`. Keep that column throughout the chain, even when a modifier wraps. Apply this independently to nested views. Align continuation dots in other expanded chains. Short standalone expressions and inline configuration chains may stay together. See 106 for gaps."
+  },
+  {
+    "rule": 81,
+    "title": "Optional chains",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep `?` attached to the receiver. In a wrapped chain, start the next line with the member dot and retain the chain’s indentation. Leave the decision to wrap to the agent."
+  },
+  {
+    "rule": 82,
+    "title": "Ternaries",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Prefer simple ternaries inline. Agents choose when to wrap and may wrap nested ternaries independently. For wrapped ternaries, lead the branch lines with `?` and `:` in the same column, one level in for ordinary expressions. Preserve relative alignment within nested expressions. Apply 12 to nested calls."
+  },
+  {
+    "rule": 83,
+    "title": "Conditions",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "When comma-separated conditions wrap, align continuations under the first condition after `if`, `else if`, `guard` or `while`. Preserve nesting. See 06 and 08 for the body."
+  },
+  {
+    "rule": 84,
+    "title": "Logical operators",
+    "mode": "review",
+    "strength": "🟡 🔵",
+    "decision": "Group related checks visually. Align continuation operators in a wrapped Boolean expression. Agents judge readability and grouping, preserving evaluation order."
+  },
+  {
+    "rule": 85,
+    "title": "Nil coalescing",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "A short fallback stays inline. If the fallback chain wraps, align the leading `??` operators one level in. Apply compact exceptions independently on each side."
+  },
+  {
+    "rule": 86,
+    "title": "Switch boundaries",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Align labels with `switch`. Put the first label immediately below the opening brace and the closing brace immediately below the final body, even if that case expands."
+  },
+  {
+    "rule": 87,
+    "title": "Compact cases",
+    "mode": "check",
+    "strength": "🟢 🟡 🔵",
+    "decision": "Simple values, direct returns, assignments, plain throws, straightforward initializers and simple `min` or `max` results may stay on the label line or use the expanded layout in 88. Both styles can appear in the same switch. Apply 89 to shared patterns."
+  },
+  {
+    "rule": 88,
+    "title": "Expanded cases",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Whenever a body starts below its label, leave one blank line after the label and one between the case and each neighboring case. Rule 86 governs the outer edges. Always expand actions, `fatalError`, nontrivial calculations, nested control flow, `try`, `await`, multiline results and multiple statements. Agents judge ambiguous calls, complex string interpolations and error construction."
+  },
+  {
+    "rule": 89,
+    "title": "Shared switch patterns",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Keep the first pattern after `case`. Indent each additional pattern two levels beyond the label. Attach the colon to the last pattern. Always use expanded spacing for the shared body. Single-pattern cases and `default` in the same switch follow 87 and 88."
+  },
+  {
+    "rule": 90,
+    "title": "Collection literals",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Simple arrays and dictionaries can stay compact. In expanded literals put each element or pair on its own line, indent one level and align the closing bracket with the opening expression. Preserve empty forms and comments. See 107."
+  },
+  {
+    "rule": 91,
+    "title": "Tuples",
+    "mode": "review",
+    "strength": "🟡 🔵",
+    "decision": "Keep short tuples together. Give wrapped elements a consistent indentation level and align the closing delimiter. Tuple expressions and patterns do not trigger 12 by arity alone."
+  },
+  {
+    "rule": 92,
+    "title": "File headers and sections",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep the existing header intact and separate it from imports. For new sections, use `// MARK: - Section` with a blank line around the marker. Preserve attribution and intentional headings."
+  },
+  {
+    "rule": 93,
+    "title": "Imports",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Use one import per line, with related imports together and a blank line before declarations. Preserve order, conditional groups and attached comments."
+  },
+  {
+    "rule": 94,
+    "title": "Previews",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Separate a `#Preview` block from preceding content by one blank line. Apply 01 to its body, including a single wrapped view."
+  },
+  {
+    "rule": 95,
+    "title": "Indentation",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Use four spaces per indentation level. Use the specific alignment rules for wrapped declarations, conditions, switches and chains."
+  },
+  {
+    "rule": 96,
+    "title": "Line endings",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Remove trailing spaces and tabs outside protected content. Leave blank lines empty. End a source file with exactly one newline."
+  },
+  {
+    "rule": 97,
+    "title": "Comments",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep documentation attached to the declaration. Align comments with surrounding code. Preserve examples, directives, deliberate layout and wording."
+  },
+  {
+    "rule": 98,
+    "title": "Conditional compilation and macros",
+    "mode": "review",
+    "strength": "🟡 🔵",
+    "decision": "Align matching `#if`, `#elseif`, `#else` and `#endif` directives. Treat branches independently. Preserve macro inputs, comments and branch boundaries when the syntax is uncertain."
+  },
+  {
+    "rule": 99,
+    "title": "String and literal contents",
+    "mode": "protection",
+    "strength": "🟢",
+    "decision": "Protect raw strings, multiline literal indentation, escapes and blank lines that affect the value. Never apply source whitespace rules to literal payloads."
+  },
+  {
+    "rule": 100,
+    "title": "Operators",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Use spaces around assignments, arrows, binary arithmetic and comparisons. Keep unary and postfix operators attached, and simple ranges compact. Preserve tokens like `try?` and the way custom operators bind."
+  },
+  {
+    "rule": 101,
+    "title": "Dots and delimiters",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Keep member dots attached to their names. Avoid padding just inside parentheses, subscripts and generic brackets. Preserve line breaks required by nested expressions and comments."
+  },
+  {
+    "rule": 102,
+    "title": "Statements",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Put independent statements on separate lines and omit statement-separating semicolons. Keep approved compact forms such as guard exits and simple switch cases."
+  },
+  {
+    "rule": 103,
+    "title": "Braces and closing delimiters",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Place an opening block brace on the header’s final line with one separating space. Align a standalone closing brace with its owner. Keep connected delimiters and branch joins intact. Use 12 and 70–71 for call and declaration endings."
+  },
+  {
+    "rule": 104,
+    "title": "RNContentInset",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Keep simple edge values inline. If any edge expression contains a call, including a spacing lookup, expand all four edges under 12. This includes inferred Rune alert insets."
+  },
+  {
+    "rule": 105,
+    "title": "Computed getters",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Give a simple getter its own body line between the braces, even for a direct read. Leave no interior blank lines for one single-line body statement. Preserve explicit or implicit returns. Apply 01 and 02 to larger getters. The two guard layouts below are valid in a getter."
+  },
+  {
+    "rule": 106,
+    "title": "Modifier spacing",
+    "mode": "check",
+    "strength": "🟢 🔵",
+    "decision": "Keep modifiers directly below the receiver or previous modifier, even after a multiline closure. Leave one blank line above and below a standalone section heading. Agents decide where headings help. Keep explanatory comments attached to their modifiers and leave ambiguous comments to judgment."
+  },
+  {
+    "rule": 107,
+    "title": "Trailing commas",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Omit an optional final comma in calls, initializers, arrays and dictionaries. Retain a comma after a nested expression when another outer item follows."
+  },
+  {
+    "rule": 108,
+    "title": "Argument labels",
+    "mode": "check",
+    "strength": "🟢",
+    "decision": "Use no space before an argument label’s colon and exactly one space before the same-line value. Never pad labels to align values, including in themes. Preserve leading indentation, declaration alignment and attached comments. Report all affected labels in a single diagnostic per argument list."
+  }
+]
