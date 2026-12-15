@@ -2,9 +2,11 @@
   <img src="Assets/Siren.png" width="168" alt="A gold alarm beacon with a siren’s profile and a wave cut into its silhouette">
 </p>
 
-<h1 align="center">Siren</h1>
+<h1 align="center">Siren Swift</h1>
 
 <p align="center">A read-only Swift linter for people and coding agents.</p>
+
+For TypeScript and JavaScript, use [Siren TypeScript](https://github.com/SakoHovaguimian/Siren-TypeScript).
 
 Run `siren` from a project root. Each violation names the file, line, rule and change to make. Fix the code and run the same command again. Reviews flag decisions that need a reader’s judgment and never fail the scan.
 
@@ -53,11 +55,11 @@ Siren found both issues in the original view. The revised view passes.
 
 ## Install the command
 
-Use macOS 13 or later with Swift and Python 3.9 or later on your path. Siren 1.0.0 was verified with Swift 6.4. The first build downloads SwiftSyntax. Subsequent scans run locally.
+Use macOS 13 or later with Swift and Python 3.9 or later on your path. Siren Swift 1.0.1 was verified with Swift 6.4. The first build downloads SwiftSyntax. Subsequent scans run locally.
 
 ```sh
-git clone --branch 1.0.0 https://github.com/SakoHovaguimian/Siren.git
-cd Siren
+git clone --branch 1.0.1 https://github.com/SakoHovaguimian/Siren-Swift.git
+cd Siren-Swift
 swift build -c release --product siren
 mkdir -p "$HOME/.local/bin"
 ln -s "$PWD/.build/release/siren" "$HOME/.local/bin/siren"
@@ -80,8 +82,8 @@ let package = Package(
     platforms: [.macOS(.v13)],
     dependencies: [
         .package(
-            url: "https://github.com/SakoHovaguimian/Siren.git",
-            exact: "1.0.0"
+            url: "https://github.com/SakoHovaguimian/Siren-Swift.git",
+            exact: "1.0.1"
         )
     ]
 )

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Swift formatting without changing your files."""
+"""Siren Swift checks formatting without changing your files."""
 
 import argparse
 import hashlib
@@ -14,7 +14,7 @@ from reporting import group, publish, summarize, print_summary
 from terminal import print_pretty
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 CATALOG = HERE / "rules.json"
 IGNORED = {".git", ".hg", ".svn", ".build", ".swiftpm", "DerivedData", "Pods", "Carthage", "node_modules"}
 
