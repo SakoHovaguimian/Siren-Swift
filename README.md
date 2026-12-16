@@ -12,6 +12,8 @@ Run `siren` from a project root. Each violation names the file, line, rule and c
 
 Siren parses source with SwiftSyntax. It checks [108 formatting rules](Sources/Siren/Resources/rules.json) without building your app or editing your files.
 
+Open [the Swift rule guide](docs/index.html) in a browser to compare at least three examples per rule. Scroll through the snippets and diagnostics, or search for a specific case such as `wrapped predicate`. Each example has a direct link. The guide works offline without a scan.
+
 ## Two rules in one view
 
 **Before**
