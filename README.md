@@ -55,12 +55,34 @@ Siren found both issues in the original view. The revised view passes.
 
 ![Terminal output with the two findings for LabeledContent and navigationTitle](Assets/Terminal.png)
 
+## Multiple conditions
+
+[Rule 83](docs/index.html#rule-83) requires one condition per line whenever an `if`, `else if`, `guard` or `while` has two or more comma-separated conditions. Align every continuation under the first condition, even when all the checks would fit on one line.
+
+```swift
+if let harbor,
+   harbor.openSlips > 0 {
+
+    reserve(harbor)
+
+}
+```
+
+Rule 08 adds a blank line inside each brace of a wrapped `if` or `else if`. Rule 06 keeps a simple guard exit on the `else` line.
+
+```swift
+guard let harbor,
+      harbor.openSlips > 0 else { return }
+```
+
+Commas inside a call or tuple belong to that expression. A single Boolean expression joined with `&&` or `||` falls under Rule 84.
+
 ## Install the command
 
-Use macOS 13 or later with Swift and Python 3.9 or later on your path. Siren Swift 1.0.1 was verified with Swift 6.4. The first build downloads SwiftSyntax. Subsequent scans run locally.
+Use macOS 13 or later with Swift and Python 3.9 or later on your path. Siren Swift 1.0.2 was verified with Swift 6.4. The first build downloads SwiftSyntax. Subsequent scans run locally.
 
 ```sh
-git clone --branch 1.0.1 https://github.com/SakoHovaguimian/Siren-Swift.git
+git clone --branch 1.0.2 https://github.com/SakoHovaguimian/Siren-Swift.git
 cd Siren-Swift
 swift build -c release --product siren
 mkdir -p "$HOME/.local/bin"
@@ -85,7 +107,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/SakoHovaguimian/Siren-Swift.git",
-            exact: "1.0.1"
+            exact: "1.0.2"
         )
     ]
 )

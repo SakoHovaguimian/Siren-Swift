@@ -108,7 +108,8 @@ extension Scanner {
 
         let items = Array(list)
 
-        guard let first = items.first, let last = items.last else {
+        guard let first = items.first,
+              let last = items.last else {
 
             empty(
                 head,
@@ -126,7 +127,9 @@ extension Scanner {
             return
         }
 
-        if !expanded, let id = required, line(first) == line(head) || end(last) == line(tail) {
+        if !expanded,
+           let id = required,
+           line(first) == line(head) || end(last) == line(tail) {
 
             flag(
                 id,
@@ -212,8 +215,10 @@ extension Scanner {
 
             observe(6)
 
-            if g.body.statements.count == 1, let only = g.body.statements.first,
-               simpleExit(only), !spans(only) {
+            if g.body.statements.count == 1,
+               let only = g.body.statements.first,
+               simpleExit(only),
+               !spans(only) {
 
                 let inGetter = directGetterGuard(g)
                 let inline = line(brace) == line(n.rightBrace)
@@ -335,7 +340,8 @@ extension Scanner {
     private func needsGuardJoin(_ n: GuardStmtSyntax) -> Bool {
 
         guard let last = n.conditions.lastToken(viewMode: .sourceAccurate),
-              last.tokenKind == .rightParen, line(last) > line(n.guardKeyword) else { return false }
+              last.tokenKind == .rightParen,
+              line(last) > line(n.guardKeyword) else { return false }
 
         let space = gap(
             last,
@@ -362,9 +368,12 @@ extension Scanner {
 
     func branches(_ n: IfExprSyntax) {
 
-        guard let keyword = n.elseKeyword, let other = n.elseBody else { return }
+        guard let keyword = n.elseKeyword,
+              let other = n.elseBody else { return }
 
-        let wrapped = other.as(IfExprSyntax.self).map { spans($0.conditions) } == true
+        let wrapped = other.as(IfExprSyntax.self).map {
+            spans($0.conditions) || requiresExpansion(Syntax($0.conditions))
+        } == true
 
         let advice = wrapped
             ? "Join as } else if and realign continuation lines under the first condition."
@@ -485,12 +494,15 @@ extension Scanner {
         var id = 1
         var owner = indent(line(n.leftBrace))
 
-        if let call = n.parent?.as(FunctionCallExprSyntax.self), call.trailingClosure?.id == n.id {
+        if let call = n.parent?.as(FunctionCallExprSyntax.self),
+           call.trailingClosure?.id == n.id {
 
             let name = call.shortName
 
             if let binding = call.ancestor(PatternBindingSyntax.self),
-               let annotation = binding.typeAnnotation, spans(annotation), end(annotation) == line(n.leftBrace) {
+               let annotation = binding.typeAnnotation,
+               spans(annotation),
+               end(annotation) == line(n.leftBrace) {
 
                 owner = indent(line(binding))
 
@@ -544,12 +556,14 @@ extension Scanner {
                 "Place one space between the closure colon and brace."
             )
 
-        } else if let macro = n.parent?.as(MacroExpansionExprSyntax.self), macro.macroName.text == "Preview" {
+        } else if let macro = n.parent?.as(MacroExpansionExprSyntax.self),
+                  macro.macroName.text == "Preview" {
 
             id = 94
             opening(n.leftBrace)
 
-        } else if let macro = n.parent?.as(MacroExpansionDeclSyntax.self), macro.macroName.text == "Preview" {
+        } else if let macro = n.parent?.as(MacroExpansionDeclSyntax.self),
+                  macro.macroName.text == "Preview" {
 
             id = 94
             opening(n.leftBrace)
@@ -579,7 +593,8 @@ extension Scanner {
 
         }
 
-        if n.statements.isEmpty, let signature = n.signature {
+        if n.statements.isEmpty,
+           let signature = n.signature {
 
             join(
                 64,

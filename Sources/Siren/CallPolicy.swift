@@ -17,7 +17,9 @@ extension FunctionCallExprSyntax {
 
     var receiver: String? {
 
-        guard let base = memberName?.base, base.is(DeclReferenceExprSyntax.self) || base.is(MemberAccessExprSyntax.self) else { return nil }
+        guard let base = memberName?.base,
+              base.is(DeclReferenceExprSyntax.self) || base.is(MemberAccessExprSyntax.self) else { return nil }
+
         return base.as(DeclReferenceExprSyntax.self)?.baseName.text ?? base.as(MemberAccessExprSyntax.self)?.declName.baseName.text
 
     }
@@ -190,8 +192,10 @@ extension Scanner {
                 return .singleLine(41)
             }
 
-            if name == "rounded", c.labels == ["size", "weight"],
-               let custom = c.ancestor(FunctionCallExprSyntax.self), custom.shortName == "custom",
+            if name == "rounded",
+               c.labels == ["size", "weight"],
+               let custom = c.ancestor(FunctionCallExprSyntax.self),
+               custom.shortName == "custom",
                custom.ancestor(FunctionCallExprSyntax.self)?.shortName == "runeFont" {
 
                 return .singleLine(42)
@@ -269,8 +273,12 @@ extension Scanner {
 
         }
 
-        if let type, let (id, labels) = geometry[type], c.labels == labels || (id == 49 && c.labels == ["origin", "size"]) {
+        if let type,
+           let (id, labels) = geometry[type],
+           c.labels == labels || (id == 49 && c.labels == ["origin", "size"]) {
+
             return .singleLine(id)
+
         }
 
         if name == "init" && type == nil && count >= 2 {
@@ -324,7 +332,10 @@ extension Scanner {
 
                     observe(55)
 
-                    if let l = c.leftParen, let r = c.rightParen, line(l) != line(r), !c.arguments.hasLayoutComment {
+                    if let l = c.leftParen,
+                       let r = c.rightParen,
+                       line(l) != line(r),
+                       !c.arguments.hasLayoutComment {
 
                         flag(
                             55,

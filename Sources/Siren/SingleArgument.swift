@@ -12,7 +12,8 @@ extension Scanner {
 
             if let call = receiver.as(FunctionCallExprSyntax.self) {
                 receiver = call.calledExpression
-            } else if let member = receiver.as(MemberAccessExprSyntax.self), let base = member.base {
+            } else if let member = receiver.as(MemberAccessExprSyntax.self),
+                      let base = member.base {
 
                 if line(member.period) > end(base) {
                     return true
@@ -36,8 +37,10 @@ extension Scanner {
 
         while let argument = root.enclosingArgument,
               let parent = argument.parent?.parent?.as(FunctionCallExprSyntax.self),
-              parent.arguments.count == 1, !argument.hasLayoutComment,
-              !independentChain(argument.expression), case .ordinary = layout(parent) {
+              parent.arguments.count == 1,
+              !argument.hasLayoutComment,
+              !independentChain(argument.expression),
+              case .ordinary = layout(parent) {
             root = parent
         }
 
@@ -55,7 +58,9 @@ extension Scanner {
 
         for group in groups {
 
-            guard let outer = group.first, let left = outer.leftParen, let right = outer.rightParen else { continue }
+            guard let outer = group.first,
+                  let left = outer.leftParen,
+                  let right = outer.rightParen else { continue }
 
             let sites = group.map { call in
 

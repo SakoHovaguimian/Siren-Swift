@@ -20,7 +20,8 @@ extension Scanner {
 
     func call(_ c: FunctionCallExprSyntax) {
 
-        guard let left = c.leftParen, let right = c.rightParen else { return }
+        guard let left = c.leftParen,
+              let right = c.rightParen else { return }
 
         let name = c.shortName.isEmpty ? "this call" : c.shortName
         let args = Array(c.arguments)
@@ -41,7 +42,8 @@ extension Scanner {
 
             }
 
-            if let label = arg.label, let colon = arg.colon {
+            if let label = arg.label,
+               let colon = arg.colon {
 
                 observe(108)
 
@@ -64,7 +66,8 @@ extension Scanner {
 
         }
 
-        if let first = badLabels.first, let last = badLabels.last {
+        if let first = badLabels.first,
+           let last = badLabels.last {
 
             let sites = badLabels.map { bad in
 
@@ -281,8 +284,11 @@ extension Scanner {
                 return false
             }
 
-            if let comma = arg.trailingComma, line(comma) != end(arg.expression) {
+            if let comma = arg.trailingComma,
+               line(comma) != end(arg.expression) {
+
                 return false
+
             }
 
             previous = end(arg)
@@ -328,8 +334,11 @@ extension Scanner {
 
                 advice = "Expand \(name) one argument per line. If wrapping the ternary, align leading ? and : one level in, then indent the arguments one further level. Keep the nested closing parentheses connected."
 
-            } else if let call = left.parent?.as(FunctionCallExprSyntax.self), call.trailingClosure != nil {
+            } else if let call = left.parent?.as(FunctionCallExprSyntax.self),
+                      call.trailingClosure != nil {
+
                 advice += " Attach the trailing closure to ) and space its body independently."
+
             }
 
             flag(

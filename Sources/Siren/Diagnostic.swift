@@ -82,14 +82,18 @@ extension Scanner {
 
     func indent(_ n: Int) -> Int {
 
-        guard n > 0, n <= lines.count else { return 0 }
+        guard n > 0,
+              n <= lines.count else { return 0 }
+
         return lines[n - 1].utf8.prefix { $0 == 32 || $0 == 9 }.count
 
     }
 
     func stripped(_ n: Int) -> String {
 
-        guard n > 0, n <= lines.count else { return "" }
+        guard n > 0,
+              n <= lines.count else { return "" }
+
         return lines[n - 1].trimmingCharacters(in: .whitespaces)
 
     }
@@ -242,7 +246,8 @@ extension Scanner {
         observe(rule)
         let loc = start(node)
 
-        guard firstOnLine(node), indent(loc.line) != expected,
+        guard firstOnLine(node),
+              indent(loc.line) != expected,
               !lines[loc.line - 1].prefix(while: \.isWhitespace).contains("\t") else { return }
 
         emit(

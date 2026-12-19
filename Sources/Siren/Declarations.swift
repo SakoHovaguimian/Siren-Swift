@@ -76,7 +76,9 @@ extension Scanner {
 
     private func singleLineStub(_ decl: DeclSyntax) -> Bool {
 
-        guard let function = decl.as(FunctionDeclSyntax.self), let body = function.body else { return false }
+        guard let function = decl.as(FunctionDeclSyntax.self),
+              let body = function.body else { return false }
+
         return !spans(function) && body.statements.isEmpty && !body.hasLayoutComment
 
     }
@@ -84,7 +86,8 @@ extension Scanner {
     private func propertyName(_ decl: DeclSyntax) -> String? {
 
         guard let property = decl.as(VariableDeclSyntax.self),
-              property.bindingSpecifier.text == "var", property.bindings.count == 1 else { return nil }
+              property.bindingSpecifier.text == "var",
+              property.bindings.count == 1 else { return nil }
 
         return property.bindings.first?.pattern.as(IdentifierPatternSyntax.self)?.identifier.text
 
@@ -94,7 +97,8 @@ extension Scanner {
 
         opening(n.leftBrace)
 
-        guard let first = n.members.first, let last = n.members.last else {
+        guard let first = n.members.first,
+              let last = n.members.last else {
 
             empty(
                 n.leftBrace,
@@ -159,7 +163,9 @@ extension Scanner {
 
                 observe(74)
 
-                if left == "Published", right == nil, let name = propertyName(a.decl),
+                if left == "Published",
+                   right == nil,
+                   let name = propertyName(a.decl),
                    propertyName(b.decl) == name + "Publisher" {
 
                     spacing(
@@ -180,9 +186,14 @@ extension Scanner {
                         "beside a multiline member"
                     )
 
-                } else if let left, let right, Set([left, right]) == Set(["State", "StateObject"]) {
+                } else if let left,
+                          let right,
+                          Set([left, right]) == Set(["State", "StateObject"]) {
+
                     continue
-                } else if let name = left, name == right {
+
+                } else if let name = left,
+                          name == right {
 
                     spacing(
                         74,
@@ -231,7 +242,8 @@ extension Scanner {
 
         observe(id)
 
-        guard let first = params.first, let last = params.last else { return }
+        guard let first = params.first,
+              let last = params.last else { return }
 
         if params.count >= 3 || line(left) != line(right) {
 
@@ -298,7 +310,8 @@ extension Scanner {
             last = nil
         }
 
-        if let last, end(last) != line(n.rightParen),
+        if let last,
+           end(last) != line(n.rightParen),
            let tail = last.lastToken(viewMode: .sourceAccurate),
            !gap(
                n.rightParen,
@@ -362,7 +375,8 @@ extension Scanner {
                 "Use @ContentBuilder for the project builder convention."
             )
 
-        } else if name == "ContentBuilder", let next = n.lastToken(viewMode: .sourceAccurate)?.nextToken(viewMode: .sourceAccurate) {
+        } else if name == "ContentBuilder",
+                  let next = n.lastToken(viewMode: .sourceAccurate)?.nextToken(viewMode: .sourceAccurate) {
 
             observe(75)
 

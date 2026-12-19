@@ -17,11 +17,15 @@ extension Scanner {
                      _ after: CodeBlockItemSyntax) -> Bool {
 
         guard let decl = before.item.as(VariableDeclSyntax.self),
-              decl.bindingSpecifier.text == "let", decl.bindings.count == 1,
-              let binding = decl.bindings.first, binding.initializer != nil,
+              decl.bindingSpecifier.text == "let",
+              decl.bindings.count == 1,
+              let binding = decl.bindings.first,
+              binding.initializer != nil,
               let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text,
-              let g = after.item.as(GuardStmtSyntax.self), g.conditions.count == 1,
-              let first = g.conditions.first, case .expression(let condition) = first.condition,
+              let g = after.item.as(GuardStmtSyntax.self),
+              g.conditions.count == 1,
+              let first = g.conditions.first,
+              case .expression(let condition) = first.condition,
               condition.as(DeclReferenceExprSyntax.self)?.baseName.text == name else { return false }
 
         return true
@@ -40,13 +44,25 @@ extension Scanner {
 
         }
 
-        if let branch = node.as(IfExprSyntax.self), !branch.body.statements.isEmpty {
+        if let conditions = node.as(ConditionElementListSyntax.self),
+           conditions.count > 1 {
+
             return true
+
         }
 
-        if let body = node.as(CodeBlockSyntax.self), !body.statements.isEmpty,
-           let p = body.parent, p.is(WhileStmtSyntax.self) || p.is(RepeatStmtSyntax.self) ||
-           p.is(ForStmtSyntax.self) || p.is(IfExprSyntax.self) {
+        if let branch = node.as(IfExprSyntax.self),
+           !branch.body.statements.isEmpty {
+
+            return true
+
+        }
+
+        if let body = node.as(CodeBlockSyntax.self),
+           !body.statements.isEmpty,
+           let p = body.parent,
+           p.is(WhileStmtSyntax.self) || p.is(RepeatStmtSyntax.self) ||
+               p.is(ForStmtSyntax.self) || p.is(IfExprSyntax.self) {
 
             return true
 
@@ -79,8 +95,11 @@ extension Scanner {
 
         if let g = item.item.as(GuardStmtSyntax.self) {
 
-            guard g.body.statements.count == 1, let exit = g.body.statements.first,
-                  simpleExit(exit), !spans(exit), !g.body.hasLayoutComment else { return true }
+            guard g.body.statements.count == 1,
+                  let exit = g.body.statements.first,
+                  simpleExit(exit),
+                  !spans(exit),
+                  !g.body.hasLayoutComment else { return true }
 
             if directGetterGuard(g) && spans(g.body) {
                 return true

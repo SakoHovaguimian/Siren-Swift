@@ -111,13 +111,18 @@ extension Scanner {
 
     private func style(_ n: SwitchCaseSyntax) -> CaseStyle {
 
-        if let label = n.label.as(SwitchCaseLabelSyntax.self), label.caseItems.count > 1 {
+        if let label = n.label.as(SwitchCaseLabelSyntax.self),
+           label.caseItems.count > 1 {
+
             return .grouped
+
         }
 
         // A body below its label uses expanded spacing even for a single value.
-        guard n.statements.count == 1, let item = n.statements.first,
-              line(item) == end(n.label), !spans(item) else { return .expanded }
+        guard n.statements.count == 1,
+              let item = n.statements.first,
+              line(item) == end(n.label),
+              !spans(item) else { return .expanded }
 
         if item.tokens(viewMode: .sourceAccurate).contains(where: {
             $0.tokenKind == .keyword(.try) || $0.tokenKind == .keyword(.await)
@@ -158,7 +163,8 @@ extension Scanner {
 
         opening(n.leftBrace)
 
-        guard let first = n.cases.first, let last = n.cases.last else { return }
+        guard let first = n.cases.first,
+              let last = n.cases.last else { return }
 
         let base = indent(line(n.switchKeyword))
 
@@ -251,7 +257,8 @@ extension Scanner {
             switch kind {
             case .grouped:
 
-                if let label = mark.as(SwitchCaseLabelSyntax.self), let first = label.caseItems.first,
+                if let label = mark.as(SwitchCaseLabelSyntax.self),
+                   let first = label.caseItems.first,
                    let last = label.caseItems.last {
 
                     join(

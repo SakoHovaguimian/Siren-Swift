@@ -62,7 +62,8 @@ func runCLI() throws -> Int32 {
         forResource: "lint",
         withExtension: "py",
         subdirectory: "Resources"
-    ), let executable = Bundle.main.executableURL else {
+    ),
+          let executable = Bundle.main.executableURL else {
 
         throw NSError(
             domain: "Siren",

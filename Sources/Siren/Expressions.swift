@@ -152,9 +152,11 @@ extension Scanner {
 
         let name = member.declName.baseName.text
 
-        guard hasSwiftUI, isModifierName(name),
+        guard hasSwiftUI,
+              isModifierName(name),
               member.parent?.as(FunctionCallExprSyntax.self)?.calledExpression.id == member.id,
-              let base = member.base, let token = base.lastToken(viewMode: .sourceAccurate),
+              let base = member.base,
+              let token = base.lastToken(viewMode: .sourceAccurate),
               !["style", "theme", "shared", "palette", "self", "super"].contains(token.text) else { return false }
 
         return !(["opacity", "scaleEffect", "animation", "offset", "stroke", "fill"].contains(name)
@@ -169,11 +171,13 @@ extension Scanner {
         var view = receiver
 
         while let previous = view.as(FunctionCallExprSyntax.self)?.memberName,
-              isViewModifier(previous), let base = previous.base {
+              isViewModifier(previous),
+              let base = previous.base {
             view = base
         }
 
-        if spans(view), let last = view.lastToken(viewMode: .sourceAccurate),
+        if spans(view),
+           let last = view.lastToken(viewMode: .sourceAccurate),
            last.tokenKind == .rightParen || last.tokenKind == .rightBrace {
 
             return indent(line(last))
@@ -197,12 +201,14 @@ extension Scanner {
             "Attach the member name \(name) to its dot."
         )
 
-        guard let base = n.base, let token = base.lastToken(viewMode: .sourceAccurate) else { return }
+        guard let base = n.base,
+              let token = base.lastToken(viewMode: .sourceAccurate) else { return }
 
         let wrapped = end(base) < line(dot)
         let optional = base.is(OptionalChainingExprSyntax.self)
 
-        if isViewModifier(n), let c = n.parent?.as(FunctionCallExprSyntax.self) {
+        if isViewModifier(n),
+           let c = n.parent?.as(FunctionCallExprSyntax.self) {
 
             if coveredByParent(c) {
                 return
@@ -273,7 +279,8 @@ extension Scanner {
                 )
 
             } else if let prior = base.as(FunctionCallExprSyntax.self)?.memberName ?? base.as(MemberAccessExprSyntax.self),
-                      let receiver = prior.base, end(receiver) < line(prior.period) {
+                      let receiver = prior.base,
+                      end(receiver) < line(prior.period) {
 
                 aligned(
                     dot,
@@ -307,7 +314,8 @@ extension Scanner {
 
             handledBlankRuns.insert(a + 1)
 
-        } else if let first = content.first, content.count == 1,
+        } else if let first = content.first,
+                  content.count == 1,
                   modifierHeadings.contains(stripped(first)) || stripped(first).hasPrefix("// MARK:") {
 
             if first != a + 2 || first != b - 2 {
@@ -357,12 +365,15 @@ extension Scanner {
 
     func conditions(_ n: ConditionElementListSyntax) {
 
-        guard n.count > 1, let first = n.first, spans(n) else { return }
+        guard n.count > 1,
+              let first = n.first else { return }
 
         observe(83)
+        var checkAlignment = true
 
         if let branch = n.parent?.as(IfExprSyntax.self),
-           let prior = branch.parent?.as(IfExprSyntax.self), let keyword = prior.elseKeyword,
+           let prior = branch.parent?.as(IfExprSyntax.self),
+           let keyword = prior.elseKeyword,
            gap(
                prior.body.rightBrace,
                keyword
@@ -380,7 +391,7 @@ extension Scanner {
            ) != " ") {
 
             // Rule 08 gives the target position after the join.
-            return
+            checkAlignment = false
 
         }
 
@@ -389,7 +400,15 @@ extension Scanner {
             n.dropFirst()
         ) {
 
-            if line(cond) > end(prev), start(cond).column != start(first).column {
+            if line(cond) == end(prev) {
+
+                flag(
+                    83,
+                    cond,
+                    "Start this condition on a new line aligned under the first condition."
+                )
+
+            } else if checkAlignment && start(cond).column != start(first).column {
 
                 flag(
                     83,

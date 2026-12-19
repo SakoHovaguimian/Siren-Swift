@@ -14,7 +14,7 @@ from reporting import group, publish, summarize, print_summary
 from terminal import print_pretty
 
 HERE = Path(__file__).resolve().parent
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 CATALOG = HERE / "rules.json"
 IGNORED = {".git", ".hg", ".svn", ".build", ".swiftpm", "DerivedData", "Pods", "Carthage", "node_modules"}
 

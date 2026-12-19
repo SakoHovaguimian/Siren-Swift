@@ -29,7 +29,8 @@ extension Scanner {
             observe(102)
             let next = n.nextToken(viewMode: .sourceAccurate)
 
-            if let next, line(n) == line(next) && next.text != "}" && !next.text.isEmpty {
+            if let next,
+               line(n) == line(next) && next.text != "}" && !next.text.isEmpty {
 
                 flag(
                     102,
@@ -43,8 +44,11 @@ extension Scanner {
                 .arrow,
                 .binaryOperator:
 
-            if case .binaryOperator = n.tokenKind, n.parent?.is(BinaryOperatorExprSyntax.self) != true {
+            if case .binaryOperator = n.tokenKind,
+               n.parent?.is(BinaryOperatorExprSyntax.self) != true {
+
                 break
+
             }
 
             let ranges = ["...", "..<"].contains(n.text)
@@ -109,7 +113,8 @@ extension Scanner {
                 return
             }
 
-            if let next = n.nextToken(viewMode: .sourceAccurate), line(n) == line(next) {
+            if let next = n.nextToken(viewMode: .sourceAccurate),
+               line(n) == line(next) {
 
                 join(
                     101,
@@ -129,7 +134,8 @@ extension Scanner {
                 return
             }
 
-            if let prev = n.previousToken(viewMode: .sourceAccurate), line(n) == line(prev),
+            if let prev = n.previousToken(viewMode: .sourceAccurate),
+               line(n) == line(prev),
                !["(", "[", "<"].contains(prev.text) {
 
                 join(
@@ -236,7 +242,9 @@ extension Scanner {
 
         let items = tree.statements
 
-        if let first = items.first, first.item.is(ImportDeclSyntax.self), line(first) > 1 {
+        if let first = items.first,
+           first.item.is(ImportDeclSyntax.self),
+           line(first) > 1 {
 
             let header = (1..<line(first)).contains { stripped($0).hasPrefix("//") }
 
@@ -456,8 +464,11 @@ extension Scanner {
 
         }
 
-        guard n < last, !stripped(n + 1).hasPrefix("//"), !t.hasPrefix("// swift"),
-              !t.hasPrefix("//swift"), !t.hasPrefix("// #") else { return }
+        guard n < last,
+              !stripped(n + 1).hasPrefix("//"),
+              !t.hasPrefix("// swift"),
+              !t.hasPrefix("//swift"),
+              !t.hasPrefix("// #") else { return }
 
         observe(97)
 

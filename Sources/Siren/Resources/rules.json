@@ -578,7 +578,7 @@
     "title": "Conditions",
     "mode": "check",
     "strength": "🟢",
-    "decision": "When comma-separated conditions wrap, align continuations under the first condition after `if`, `else if`, `guard` or `while`. Preserve nesting. See 06 and 08 for the body."
+    "decision": "For two or more comma-separated conditions in `if`, `else if`, `guard` or `while`, start each condition on a separate line, regardless of length. Align each continuation under the first condition. Commas inside a single condition, such as call arguments or tuple elements, do not count. See 06 and 08 for the body."
   },
   {
     "rule": 84,
