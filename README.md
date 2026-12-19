@@ -77,12 +77,33 @@ guard let harbor,
 
 Commas inside a call or tuple belong to that expression. A single Boolean expression joined with `&&` or `||` falls under Rule 84.
 
+## Geometry and conformances
+
+In Siren Swift 1.0.3, [Rules 47–50](docs/index.html#rule-47) apply the standard multiline argument layout to `CGSize`, `CGPoint`, `CGRect` and `CGVector`. Expand nested initializers and shorthand calls the same way.
+
+```swift
+let bounds = CGRect(
+    origin: .zero,
+    size: CGSize(
+        width: 80,
+        height: 40
+    )
+)
+```
+
+[Rule 79](docs/index.html#rule-79) keeps the first inherited type on the declaration line. Align each additional type under the first, preserving order and attributes.
+
+```swift
+nonisolated public struct RNCreditCardExpirationFormatStyle: FormatStyle,
+                                                             ParseableFormatStyle {
+```
+
 ## Install the command
 
-Use macOS 13 or later with Swift and Python 3.9 or later on your path. Siren Swift 1.0.2 was verified with Swift 6.4. The first build downloads SwiftSyntax. Subsequent scans run locally.
+Use macOS 13 or later with Swift and Python 3.9 or later on your path. Siren Swift 1.0.3 was verified with Swift 6.4. The first build downloads SwiftSyntax. Subsequent scans run locally.
 
 ```sh
-git clone --branch 1.0.2 https://github.com/SakoHovaguimian/Siren-Swift.git
+git clone --branch 1.0.3 https://github.com/SakoHovaguimian/Siren-Swift.git
 cd Siren-Swift
 swift build -c release --product siren
 mkdir -p "$HOME/.local/bin"
@@ -107,7 +128,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/SakoHovaguimian/Siren-Swift.git",
-            exact: "1.0.2"
+            exact: "1.0.3"
         )
     ]
 )
@@ -168,7 +189,8 @@ Look at the two guards in `refresh()`. A blank line separates the successful fet
 ```swift
 import SwiftUI
 
-struct Harbor: Identifiable, Sendable {
+struct Harbor: Identifiable,
+               Sendable {
 
     let id: String
     let name: String

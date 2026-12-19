@@ -326,28 +326,28 @@
     "title": "CGSize",
     "mode": "check",
     "strength": "🟢 🔵",
-    "decision": "Keep `width:` and `height:` together, including in an expanded parent."
+    "decision": "Put `width:` and `height:` on separate lines below `(` and align `)` with the call. Apply the same layout to inferred sizes and nested calls."
   },
   {
     "rule": 48,
     "title": "CGPoint",
     "mode": "check",
     "strength": "🟢 🔵",
-    "decision": "Keep `x` and `y` inline for points. A pair of coordinate labels alone does not identify a point."
+    "decision": "Put `x:` and `y:` on separate lines below `(` and align `)` with the call. Calls with unrelated coordinate labels follow Rule 12."
   },
   {
     "rule": 49,
     "title": "CGRect",
     "mode": "check",
     "strength": "🟢 🔵",
-    "decision": "Keep `x:y:width:height:` and `origin:size:` inline. Compact nested `CGPoint` and `CGSize` values may remain in place."
+    "decision": "Expand both `x:y:width:height:` and `origin:size:` one argument per line. Expand nested `CGPoint` and `CGSize` initializers independently."
   },
   {
     "rule": 50,
     "title": "CGVector",
     "mode": "check",
     "strength": "🟢 🔵",
-    "decision": "Keep `dx:` and `dy:` together, including in an inferred vector."
+    "decision": "Put `dx:` and `dy:` on separate lines below `(` and align `)` with the call. Apply the same layout to inferred vectors."
   },
   {
     "rule": 51,
@@ -548,9 +548,9 @@
   {
     "rule": 79,
     "title": "Aliases and conformances",
-    "mode": "review",
-    "strength": "🟡 🔵",
-    "decision": "Keep simple aliases and conformance lists together. Align continuations of longer lists consistently. Preserve conformance order and the original type spelling."
+    "mode": "check",
+    "strength": "🟢 🟡 🔵",
+    "decision": "For two or more inherited types, keep the first on the declaration line after the colon. Start each remaining type on its own line aligned under the first. Preserve order, attributes and type spelling. Wrapped type aliases remain a review."
   },
   {
     "rule": 80,

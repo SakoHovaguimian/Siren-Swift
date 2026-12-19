@@ -47,6 +47,7 @@ extension FunctionCallExprSyntax {
             switch (call.shortName, enclosingArgument?.label?.text) {
             case ("CGRect", "size"): return "CGSize"
             case ("CGRect", "origin"): return "CGPoint"
+            case (_, "offset") where labels == ["width", "height"]: return "CGSize"
             case ("NSRange", "range"): return "NSRange"
             case ("font", _): return "Font"
             default: break
@@ -70,6 +71,20 @@ extension FunctionCallExprSyntax {
         }
 
         return nil
+
+    }
+
+    var geometryRule: Int? {
+
+        guard arguments.count > 1 else { return nil }
+
+        switch shortName == "init" ? contextType : shortName {
+        case "CGSize": return 47
+        case "CGPoint": return 48
+        case "CGRect": return 49
+        case "CGVector": return 50
+        default: return nil
+        }
 
     }
 
@@ -113,11 +128,7 @@ private let coding = [
     "decodeNil": 37,
     "encodeConditional": 38
 ]
-private let geometry: [String: (Int, [String])] = [
-    "CGSize": (47, ["width", "height"]),
-    "CGPoint": (48, ["x", "y"]),
-    "CGRect": (49, ["x", "y", "width", "height"]),
-    "CGVector": (50, ["dx", "dy"]),
+private let compactValues: [String: (Int, [String])] = [
     "EdgeInsets": (51, ["top", "leading", "bottom", "trailing"]),
     "UIEdgeInsets": (52, ["top", "left", "bottom", "right"]),
     "NSRange": (53, ["location", "length"])
@@ -126,6 +137,43 @@ private let geometry: [String: (Int, [String])] = [
 extension Scanner {
 
     func layout(_ c: FunctionCallExprSyntax) -> Layout {
+
+        if let id = c.geometryRule {
+            return .vertical(id)
+        }
+
+        let policy = callPolicy(c)
+
+        // Keep compact outer arguments connected without flattening a nested point, size, rect or vector.
+        if case .singleLine(let id) = policy,
+           containsGeometry(c.arguments) {
+
+            return .connected(id)
+
+        }
+
+        return policy
+
+    }
+
+    private func containsGeometry(_ node: some SyntaxProtocol) -> Bool {
+
+        if node.is(ClosureExprSyntax.self) || node.is(StringLiteralExprSyntax.self) ||
+            node.is(RegexLiteralExprSyntax.self) || node.is(MacroExpansionExprSyntax.self) {
+
+            return false
+
+        }
+
+        if node.as(FunctionCallExprSyntax.self)?.geometryRule != nil {
+            return true
+        }
+
+        return node.children(viewMode: .sourceAccurate).contains { containsGeometry($0) }
+
+    }
+
+    private func callPolicy(_ c: FunctionCallExprSyntax) -> Layout {
 
         let name = c.shortName, count = c.arguments.count, member = c.memberName != nil
 
@@ -274,26 +322,17 @@ extension Scanner {
         }
 
         if let type,
-           let (id, labels) = geometry[type],
-           c.labels == labels || (id == 49 && c.labels == ["origin", "size"]) {
+           let (id, labels) = compactValues[type],
+           c.labels == labels {
 
             return .singleLine(id)
 
         }
 
-        if name == "init" && type == nil && count >= 2 {
+        if name == "init" && type == nil && count >= 2,
+           let id = compactValues.values.first(where: { $0.1 == c.labels })?.0 {
 
-            if c.enclosingArgument?.label?.text == "offset" && c.labels == ["width", "height"] {
-                return .singleLine(47)
-            }
-
-            if let id = geometry.values.filter({ $0.1 == c.labels }).map({ $0.0 }).min() {
-                return .uncertain(id)
-            }
-
-            if c.labels == ["origin", "size"] {
-                return .uncertain(49)
-            }
+            return .uncertain(id)
 
         }
 

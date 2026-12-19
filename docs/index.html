@@ -407,7 +407,7 @@ dialog a { color: var(--accent); font-size: 14px; min-height: 44px }
     </a>
     <span class="slash" aria-hidden="true">/</span>
     <span class="language flex"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#f77548" d="M25.4 29C21.6 30.7 10.5 31 2 20c6.2 4.5 12 4.9 16.2 2.9C13.7 19.9 7.2 13 2.6 6.5c5.5 4.7 11.4 9 14.1 10.5C13.8 14.2 9 8.1 6.2 4c5 4.6 13 10.8 17 13.4 1.6-4.2 1.8-9.3-1.4-15.1 8.1 5.6 9.5 13.3 7.5 19.2 2.7 3 3 7 2.4 9-2.2-3.4-4.2-3-6.3-1.5Z"/></svg> Swift</span>
-    <span class="version">v1.0.2</span>
+    <span class="version">v1.0.3</span>
     <nav class="flex" aria-label="Resources">
         <button class="header-link" id="cli" aria-label="CLI reference" aria-haspopup="dialog"><span>CLI reference</span></button>
         <a class="header-link github flex" href="https://github.com/SakoHovaguimian/Siren-Swift" target="_blank" rel="noopener">
@@ -2469,37 +2469,37 @@ const rules = [
         "title": "CGSize",
         "mode": "check",
         "strength": "Strong + Agent",
-        "decision": "Keep `width:` and `height:` together, including in an expanded parent.",
+        "decision": "Put `width:` and `height:` on separate lines below `(` and align `)` with the call. Apply the same layout to inferred sizes and nested calls.",
         "examples": [
             {
                 "label": "Dimensions",
-                "before": "CGSize(\n    width: 64,\n    height: 48\n)",
-                "beforeTokens": [[0,6,2],[0,11,2,11,13,11,13,14,2],[0,12,2,12,14,11],[]],
-                "after": "CGSize(width: 64, height: 48)",
-                "afterTokens": [[0,6,2,7,14,2,14,16,11,16,26,2,26,28,11]],
-                "mark": [1, 2, 3, 4],
-                "fix": [1],
-                "findings": [{"rule": 47, "line": 1, "message": "Keep CGSize and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "CGSize(width: 64, height: 48)",
+                "beforeTokens": [[0,6,2,7,14,2,14,16,11,16,26,2,26,28,11]],
+                "after": "CGSize(\n    width: 64,\n    height: 48\n)",
+                "afterTokens": [[0,6,2],[0,11,2,11,13,11,13,14,2],[0,12,2,12,14,11],[]],
+                "mark": [1],
+                "fix": [1, 2, 3, 4],
+                "findings": [{"rule": 47, "line": 1, "message": "Put all 2 arguments of CGSize on separate lines at 4 spaces. Align ) at 0 spaces."}]
             },
             {
                 "label": "Inferred initializer",
-                "before": "let value: CGSize = .init(\n    width: width,\n    height: height\n)",
-                "beforeTokens": [[0,3,1,18,19,4,21,25,1],[0,17,2],[0,18,2],[]],
-                "after": "let value: CGSize = .init(width: width, height: height)",
-                "afterTokens": [[0,3,1,18,19,4,21,25,1,26,54,2]],
-                "mark": [1, 2, 3, 4],
-                "fix": [1],
-                "findings": [{"rule": 47, "line": 1, "message": "Keep init and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "let value: CGSize = .init(width: width, height: height)",
+                "beforeTokens": [[0,3,1,18,19,4,21,25,1,26,54,2]],
+                "after": "let value: CGSize = .init(\n    width: width,\n    height: height\n)",
+                "afterTokens": [[0,3,1,18,19,4,21,25,1],[0,17,2],[0,18,2],[]],
+                "mark": [1],
+                "fix": [1, 2, 3, 4],
+                "findings": [{"rule": 47, "line": 1, "message": "Put all 2 arguments of init on separate lines at 4 spaces. Align ) at 0 spaces."}]
             },
             {
                 "label": "Expanded parent",
-                "before": "resize(\n    map,\n    to: CGSize(\n        width: width,\n        height: height\n    )\n)",
-                "beforeTokens": [[0,6,2],[0,8,2],[0,14,2],[0,21,2],[0,22,2],[],[]],
-                "after": "resize(\n    map,\n    to: CGSize(width: width, height: height)\n)",
-                "afterTokens": [[0,6,2],[0,8,2],[0,14,2,15,43,2],[]],
-                "mark": [3, 4, 5, 6],
-                "fix": [3],
-                "findings": [{"rule": 47, "line": 3, "message": "Keep CGSize and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "resize(\n    map,\n    to: CGSize(width: width, height: height)\n)",
+                "beforeTokens": [[0,6,2],[0,8,2],[0,14,2,15,43,2],[]],
+                "after": "resize(\n    map,\n    to: CGSize(\n        width: width,\n        height: height\n    )\n)",
+                "afterTokens": [[0,6,2],[0,8,2],[0,14,2],[0,21,2],[0,22,2],[],[]],
+                "mark": [3],
+                "fix": [3, 4, 5, 6],
+                "findings": [{"rule": 47, "line": 3, "message": "Put all 2 arguments of CGSize on separate lines at 8 spaces. Align ) at 4 spaces."}]
             }
         ]
     },
@@ -2508,37 +2508,37 @@ const rules = [
         "title": "CGPoint",
         "mode": "check",
         "strength": "Strong + Agent",
-        "decision": "Keep `x` and `y` inline for points. A pair of coordinate labels alone does not identify a point.",
+        "decision": "Put `x:` and `y:` on separate lines below `(` and align `)` with the call. Calls with unrelated coordinate labels follow Rule 12.",
         "examples": [
             {
                 "label": "Coordinates",
-                "before": "CGPoint(\n    x: 12,\n    y: 30\n)",
-                "beforeTokens": [[0,7,2],[0,7,2,7,9,11,9,10,2],[0,7,2,7,9,11],[]],
-                "after": "CGPoint(x: 12, y: 30)",
-                "afterTokens": [[0,7,2,8,11,2,11,13,11,13,18,2,18,20,11]],
-                "mark": [1, 2, 3, 4],
-                "fix": [1],
-                "findings": [{"rule": 48, "line": 1, "message": "Keep CGPoint and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "CGPoint(x: 12, y: 30)",
+                "beforeTokens": [[0,7,2,8,11,2,11,13,11,13,18,2,18,20,11]],
+                "after": "CGPoint(\n    x: 12,\n    y: 30\n)",
+                "afterTokens": [[0,7,2],[0,7,2,7,9,11,9,10,2],[0,7,2,7,9,11],[]],
+                "mark": [1],
+                "fix": [1, 2, 3, 4],
+                "findings": [{"rule": 48, "line": 1, "message": "Put all 2 arguments of CGPoint on separate lines at 4 spaces. Align ) at 0 spaces."}]
             },
             {
                 "label": "Inferred initializer",
-                "before": "let value: CGPoint = .init(\n    x: center.x,\n    y: center.y\n)",
-                "beforeTokens": [[0,3,1,19,20,4,22,26,1],[0,14,2,14,15,7,15,16,2],[0,14,2,14,15,7],[]],
-                "after": "let value: CGPoint = .init(x: center.x, y: center.y)",
-                "afterTokens": [[0,3,1,19,20,4,22,26,1,27,37,2,37,38,7,38,50,2,50,51,7]],
-                "mark": [1, 2, 3, 4],
-                "fix": [1],
-                "findings": [{"rule": 48, "line": 1, "message": "Keep init and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "let value: CGPoint = .init(x: center.x, y: center.y)",
+                "beforeTokens": [[0,3,1,19,20,4,22,26,1,27,37,2,37,38,7,38,50,2,50,51,7]],
+                "after": "let value: CGPoint = .init(\n    x: center.x,\n    y: center.y\n)",
+                "afterTokens": [[0,3,1,19,20,4,22,26,1],[0,14,2,14,15,7,15,16,2],[0,14,2,14,15,7],[]],
+                "mark": [1],
+                "fix": [1, 2, 3, 4],
+                "findings": [{"rule": 48, "line": 1, "message": "Put all 2 arguments of init on separate lines at 4 spaces. Align ) at 0 spaces."}]
             },
             {
                 "label": "Expanded parent",
-                "before": "move(\n    pin,\n    to: CGPoint(\n        x: center.x,\n        y: center.y\n    )\n)",
-                "beforeTokens": [[0,4,2],[0,8,2],[0,15,2],[0,18,2,18,19,7,19,20,2],[0,18,2,18,19,7],[],[]],
-                "after": "move(\n    pin,\n    to: CGPoint(x: center.x, y: center.y)\n)",
-                "afterTokens": [[0,4,2],[0,8,2],[0,15,2,16,26,2,26,27,7,27,39,2,39,40,7],[]],
-                "mark": [3, 4, 5, 6],
-                "fix": [3],
-                "findings": [{"rule": 48, "line": 3, "message": "Keep CGPoint and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "move(\n    pin,\n    to: CGPoint(x: center.x, y: center.y)\n)",
+                "beforeTokens": [[0,4,2],[0,8,2],[0,15,2,16,26,2,26,27,7,27,39,2,39,40,7],[]],
+                "after": "move(\n    pin,\n    to: CGPoint(\n        x: center.x,\n        y: center.y\n    )\n)",
+                "afterTokens": [[0,4,2],[0,8,2],[0,15,2],[0,18,2,18,19,7,19,20,2],[0,18,2,18,19,7],[],[]],
+                "mark": [3],
+                "fix": [3, 4, 5, 6],
+                "findings": [{"rule": 48, "line": 3, "message": "Put all 2 arguments of CGPoint on separate lines at 8 spaces. Align ) at 4 spaces."}]
             },
             {
                 "label": "Unrelated coordinates",
@@ -2558,37 +2558,37 @@ const rules = [
         "title": "CGRect",
         "mode": "check",
         "strength": "Strong + Agent",
-        "decision": "Keep `x:y:width:height:` and `origin:size:` inline. Compact nested `CGPoint` and `CGSize` values may remain in place.",
+        "decision": "Expand both `x:y:width:height:` and `origin:size:` one argument per line. Expand nested `CGPoint` and `CGSize` initializers independently.",
         "examples": [
             {
                 "label": "Coordinates",
-                "before": "CGRect(\n    x: 0,\n    y: 0,\n    width: 80,\n    height: 40\n)",
-                "beforeTokens": [[0,6,2],[0,7,2,7,8,11,8,9,2],[0,7,2,7,8,11,8,9,2],[0,11,2,11,13,11,13,14,2],[0,12,2,12,14,11],[]],
-                "after": "CGRect(x: 0, y: 0, width: 80, height: 40)",
-                "afterTokens": [[0,6,2,7,10,2,10,11,11,11,16,2,16,17,11,17,26,2,26,28,11,28,38,2,38,40,11]],
-                "mark": [1, 2, 3, 4, 5, 6],
-                "fix": [1],
-                "findings": [{"rule": 49, "line": 1, "message": "Keep CGRect and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "CGRect(x: 0, y: 0, width: 80, height: 40)",
+                "beforeTokens": [[0,6,2,7,10,2,10,11,11,11,16,2,16,17,11,17,26,2,26,28,11,28,38,2,38,40,11]],
+                "after": "CGRect(\n    x: 0,\n    y: 0,\n    width: 80,\n    height: 40\n)",
+                "afterTokens": [[0,6,2],[0,7,2,7,8,11,8,9,2],[0,7,2,7,8,11,8,9,2],[0,11,2,11,13,11,13,14,2],[0,12,2,12,14,11],[]],
+                "mark": [1],
+                "fix": [1, 2, 3, 4, 5, 6],
+                "findings": [{"rule": 49, "line": 1, "message": "Put all 4 arguments of CGRect on separate lines at 4 spaces. Align ) at 0 spaces."}]
             },
             {
                 "label": "Origin and size",
-                "before": "CGRect(\n    origin: .zero,\n    size: bounds.size\n)",
-                "beforeTokens": [[0,6,2],[0,13,2,13,17,7,17,18,2],[0,21,2],[]],
-                "after": "CGRect(origin: .zero, size: bounds.size)",
-                "afterTokens": [[0,6,2,7,16,2,16,20,7,20,39,2]],
-                "mark": [1, 2, 3, 4],
-                "fix": [1],
-                "findings": [{"rule": 49, "line": 1, "message": "Keep CGRect and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "CGRect(origin: .zero, size: bounds.size)",
+                "beforeTokens": [[0,6,2,7,16,2,16,20,7,20,39,2]],
+                "after": "CGRect(\n    origin: .zero,\n    size: bounds.size\n)",
+                "afterTokens": [[0,6,2],[0,13,2,13,17,7,17,18,2],[0,21,2],[]],
+                "mark": [1],
+                "fix": [1, 2, 3, 4],
+                "findings": [{"rule": 49, "line": 1, "message": "Put all 2 arguments of CGRect on separate lines at 4 spaces. Align ) at 0 spaces."}]
             },
             {
                 "label": "Nested geometry",
-                "before": "CGRect(\n    origin: CGPoint(x: x, y: y),\n    size: CGSize(width: w, height: h)\n)",
-                "beforeTokens": [[0,6,2],[0,19,2,20,30,2,31,32,2],[0,16,2,17,36,2],[]],
-                "after": "CGRect(origin: CGPoint(x: x, y: y), size: CGSize(width: w, height: h))",
-                "afterTokens": [[0,6,2,7,22,2,23,33,2,34,48,2,49,68,2]],
-                "mark": [1, 2, 3, 4],
-                "fix": [1],
-                "findings": [{"rule": 49, "line": 1, "message": "Keep CGRect and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "CGRect(origin: CGPoint(x: x, y: y), size: CGSize(width: w, height: h))",
+                "beforeTokens": [[0,6,2,7,22,2,23,33,2,34,48,2,49,68,2]],
+                "after": "CGRect(\n    origin: CGPoint(\n        x: x,\n        y: y\n    ),\n    size: CGSize(\n        width: w,\n        height: h\n    )\n)",
+                "afterTokens": [[0,6,2],[0,19,2],[0,13,2],[0,12,2],[],[0,16,2],[0,17,2],[0,17,2],[],[]],
+                "mark": [1],
+                "fix": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                "findings": [{"rule": 49, "line": 1, "message": "Put all 2 arguments of CGRect on separate lines at 4 spaces. Align ) at 0 spaces."}, {"rule": 48, "line": 1, "message": "Put all 2 arguments of CGPoint on separate lines at 4 spaces. Align ) at 0 spaces."}, {"rule": 47, "line": 1, "message": "Put all 2 arguments of CGSize on separate lines at 4 spaces. Align ) at 0 spaces."}]
             }
         ]
     },
@@ -2597,37 +2597,37 @@ const rules = [
         "title": "CGVector",
         "mode": "check",
         "strength": "Strong + Agent",
-        "decision": "Keep `dx:` and `dy:` together, including in an inferred vector.",
+        "decision": "Put `dx:` and `dy:` on separate lines below `(` and align `)` with the call. Apply the same layout to inferred vectors.",
         "examples": [
             {
                 "label": "Components",
-                "before": "CGVector(\n    dx: 4,\n    dy: -2\n)",
-                "beforeTokens": [[0,8,2],[0,8,2,8,9,11,9,10,2],[0,8,2,8,10,11],[]],
-                "after": "CGVector(dx: 4, dy: -2)",
-                "afterTokens": [[0,8,2,9,13,2,13,14,11,14,20,2,20,22,11]],
-                "mark": [1, 2, 3, 4],
-                "fix": [1],
-                "findings": [{"rule": 50, "line": 1, "message": "Keep CGVector and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "CGVector(dx: 4, dy: -2)",
+                "beforeTokens": [[0,8,2,9,13,2,13,14,11,14,20,2,20,22,11]],
+                "after": "CGVector(\n    dx: 4,\n    dy: -2\n)",
+                "afterTokens": [[0,8,2],[0,8,2,8,9,11,9,10,2],[0,8,2,8,10,11],[]],
+                "mark": [1],
+                "fix": [1, 2, 3, 4],
+                "findings": [{"rule": 50, "line": 1, "message": "Put all 2 arguments of CGVector on separate lines at 4 spaces. Align ) at 0 spaces."}]
             },
             {
                 "label": "Inferred initializer",
-                "before": "let value: CGVector = .init(\n    dx: end.x - x,\n    dy: end.y - y\n)",
-                "beforeTokens": [[0,3,1,20,21,4,23,27,1],[0,12,2,12,13,7,14,15,4,15,18,2],[0,12,2,12,13,7,14,15,4,15,17,2],[]],
-                "after": "let value: CGVector = .init(dx: end.x - x, dy: end.y - y)",
-                "afterTokens": [[0,3,1,20,21,4,23,27,1,28,36,2,36,37,7,38,39,4,39,51,2,51,52,7,53,54,4,54,56,2]],
-                "mark": [1, 2, 3, 4],
-                "fix": [1],
-                "findings": [{"rule": 50, "line": 1, "message": "Keep init and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "let value: CGVector = .init(dx: end.x - x, dy: end.y - y)",
+                "beforeTokens": [[0,3,1,20,21,4,23,27,1,28,36,2,36,37,7,38,39,4,39,51,2,51,52,7,53,54,4,54,56,2]],
+                "after": "let value: CGVector = .init(\n    dx: end.x - x,\n    dy: end.y - y\n)",
+                "afterTokens": [[0,3,1,20,21,4,23,27,1],[0,12,2,12,13,7,14,15,4,15,18,2],[0,12,2,12,13,7,14,15,4,15,17,2],[]],
+                "mark": [1],
+                "fix": [1, 2, 3, 4],
+                "findings": [{"rule": 50, "line": 1, "message": "Put all 2 arguments of init on separate lines at 4 spaces. Align ) at 0 spaces."}]
             },
             {
                 "label": "Expanded parent",
-                "before": "move(\n    boat,\n    by: CGVector(\n        dx: end.x - x,\n        dy: end.y - y\n    )\n)",
-                "beforeTokens": [[0,4,2],[0,9,2],[0,16,2],[0,16,2,16,17,7,18,19,4,19,22,2],[0,16,2,16,17,7,18,19,4,19,21,2],[],[]],
-                "after": "move(\n    boat,\n    by: CGVector(dx: end.x - x, dy: end.y - y)\n)",
-                "afterTokens": [[0,4,2],[0,9,2],[0,16,2,17,25,2,25,26,7,27,28,4,28,40,2,40,41,7,42,43,4,43,45,2],[]],
-                "mark": [3, 4, 5, 6],
-                "fix": [3],
-                "findings": [{"rule": 50, "line": 3, "message": "Keep CGVector and its arguments on one line. Extract complex expressions only if evaluation stays the same."}]
+                "before": "move(\n    boat,\n    by: CGVector(dx: end.x - x, dy: end.y - y)\n)",
+                "beforeTokens": [[0,4,2],[0,9,2],[0,16,2,17,25,2,25,26,7,27,28,4,28,40,2,40,41,7,42,43,4,43,45,2],[]],
+                "after": "move(\n    boat,\n    by: CGVector(\n        dx: end.x - x,\n        dy: end.y - y\n    )\n)",
+                "afterTokens": [[0,4,2],[0,9,2],[0,16,2],[0,16,2,16,17,7,18,19,4,19,22,2],[0,16,2,16,17,7,18,19,4,19,21,2],[],[]],
+                "mark": [3],
+                "fix": [3, 4, 5, 6],
+                "findings": [{"rule": 50, "line": 3, "message": "Put all 2 arguments of CGVector on separate lines at 8 spaces. Align ) at 4 spaces."}]
             }
         ]
     },
@@ -3803,19 +3803,19 @@ const rules = [
     {
         "rule": 79,
         "title": "Aliases and conformances",
-        "mode": "review",
-        "strength": "Weak + Agent",
-        "decision": "Keep simple aliases and conformance lists together. Align continuations of longer lists consistently. Preserve conformance order and the original type spelling.",
+        "mode": "check",
+        "strength": "Strong + Weak + Agent",
+        "decision": "For two or more inherited types, keep the first on the declaration line after the colon. Start each remaining type on its own line aligned under the first. Preserve order, attributes and type spelling. Wrapped type aliases remain a review.",
         "examples": [
             {
                 "label": "Conformances",
-                "before": "struct Port: Codable,\n    Sendable {}",
-                "beforeTokens": [[0,6,1,7,11,6,13,20,16],[4,13,16]],
-                "after": "struct Port: Codable, Sendable {}",
-                "afterTokens": [[0,6,1,7,11,6,13,20,16,22,31,16]],
-                "mark": [1, 2],
-                "fix": [1],
-                "findings": [{"rule": 79, "line": 1, "message": "Review continuation alignment in this conformance list. Preserve the order.", "review": true}]
+                "before": "struct Port: Codable, Sendable {}",
+                "beforeTokens": [[0,6,1,7,11,6,13,20,16,22,31,16]],
+                "after": "struct Port: Codable,\n             Sendable {}",
+                "afterTokens": [[0,6,1,7,11,6,13,20,16],[13,22,16]],
+                "mark": [1],
+                "fix": [1, 2],
+                "findings": [{"rule": 79, "line": 1, "message": "Keep the first inherited type beside the declaration and align each later type on a new line under the first. Preserve the order."}]
             },
             {
                 "label": "Type alias",
@@ -3828,14 +3828,14 @@ const rules = [
                 "findings": [{"rule": 79, "line": 1, "message": "Review whether the alias can fit together or needs aligned continuations.", "review": true}]
             },
             {
-                "label": "Extension list",
+                "label": "Misaligned extension",
                 "before": "extension Port: Hashable,\n    Sendable {}",
                 "beforeTokens": [[0,9,1,10,14,6,16,24,6],[4,13,16]],
-                "after": "extension Port: Hashable, Sendable {}",
-                "afterTokens": [[0,9,1,10,14,6,16,24,6,26,35,16]],
+                "after": "extension Port: Hashable,\n                Sendable {}",
+                "afterTokens": [[0,9,1,10,14,6,16,24,6],[16,25,16]],
                 "mark": [1, 2],
-                "fix": [1],
-                "findings": [{"rule": 79, "line": 1, "message": "Review continuation alignment in this conformance list. Preserve the order.", "review": true}]
+                "fix": [1, 2],
+                "findings": [{"rule": 79, "line": 1, "message": "Keep the first inherited type beside the declaration and align each later type on a new line under the first. Preserve the order."}]
             }
         ]
     },

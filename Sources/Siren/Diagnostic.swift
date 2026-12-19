@@ -1,7 +1,8 @@
 import Foundation
 import SwiftSyntax
 
-struct FindingSite: Encodable, Hashable {
+struct FindingSite: Encodable,
+                    Hashable {
 
     let line: Int
     let column: Int
@@ -9,7 +10,8 @@ struct FindingSite: Encodable, Hashable {
 
 }
 
-struct Finding: Encodable, Hashable {
+struct Finding: Encodable,
+                Hashable {
 
     let rule: Int
     let severity: String

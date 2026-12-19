@@ -427,14 +427,44 @@ extension Scanner {
 
         observe(79)
 
-        if spans(n) {
+        let types = n.inheritedTypes
+
+        guard types.count > 1,
+              let first = types.first,
+              let header = n.colon.previousToken(viewMode: .sourceAccurate) else { return }
+
+        join(
+            79,
+            header,
+            n.colon,
+            "",
+            "Attach the inheritance colon to the declaration."
+        )
+
+        join(
+            79,
+            n.colon,
+            first,
+            " ",
+            "Keep the first inherited type on the declaration line with one space after the colon."
+        )
+
+        let column = start(first).column
+
+        for (previous, current) in zip(
+            types,
+            types.dropFirst()
+        ) {
+
+            guard line(current) <= end(previous) || start(current).column != column else { continue }
 
             flag(
                 79,
                 n,
-                "Review continuation alignment in this conformance list. Preserve the order.",
-                review: true
+                "Keep the first inherited type beside the declaration and align each later type on a new line under the first. Preserve the order."
             )
+
+            break
 
         }
 
